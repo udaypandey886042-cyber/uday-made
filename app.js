@@ -418,37 +418,54 @@
       ${notes ? `<br><strong>Notes:</strong> ${notes}` : ''}
     `;
 
-    apptForm.classList.add('hidden');
-    bookingConfirmation.classList.remove('hidden');
-    dispatchStatus.textContent = `Sending details to ${SHOP_EMAIL}...`;
+    const submitBtn = document.getElementById('submitApptBtn');
+    const origBtnText = submitBtn ? submitBtn.textContent : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending Appointment...';
+    }
 
-    // Attempt direct email dispatch via FormSubmit AJAX endpoint
+    // Silent JSON POST to Web3Forms
     try {
-      const resp = await fetch(`https://formsubmit.co/ajax/${SHOP_EMAIL}`, {
+      const resp = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
         body: JSON.stringify({
-          _subject: `Uday Jewellers Appointment: ${name} (${date})`,
-          Shop: 'Uday Jewellers - Maujpur Main Road',
-          Customer_Name: name,
-          Customer_Contact: contact,
-          Date: date,
-          Time: time,
-          Jewellery_Type: jewelryType,
-          Notes: notes || 'None'
+          access_key: 'dc54d605-4b15-4e91-a461-ad18f4592021',
+          subject: 'New Showroom Appointment - Uday Jewellers',
+          from_name: "Uday's Made — Uday Jewellers",
+          Name: name,
+          'Mobile/Email': contact,
+          'Preferred Date': date,
+          'Preferred Time': time,
+          'Jewellery Type': jewelryType,
+          'Special Requests': notes || 'None'
         })
       });
 
-      if (resp.ok) {
-        dispatchStatus.textContent = `✓ Sent to ${SHOP_EMAIL}! Tap WhatsApp below to also notify +91 ${SHOP_PHONE}.`;
+      const result = await resp.json();
+
+      if (resp.ok && result.success) {
+        apptForm.classList.add('hidden');
+        bookingConfirmation.classList.remove('hidden');
+        dispatchStatus.textContent = `✓ Appointment sent to ${SHOP_EMAIL}! Tap below to also send via WhatsApp (+91 ${SHOP_PHONE}).`;
       } else {
+        apptForm.classList.add('hidden');
+        bookingConfirmation.classList.remove('hidden');
         dispatchStatus.textContent = `Ready to send! Use the WhatsApp (+91 ${SHOP_PHONE}) or Email (${SHOP_EMAIL}) button below.`;
       }
     } catch {
+      apptForm.classList.add('hidden');
+      bookingConfirmation.classList.remove('hidden');
       dispatchStatus.textContent = `Ready to send! Use the WhatsApp (+91 ${SHOP_PHONE}) or Email (${SHOP_EMAIL}) button below.`;
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = origBtnText;
+      }
     }
   });
 
