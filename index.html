@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uday's Made — Uday Jewellers | Fine Gold &amp; Bridal Jewellery</title>
+  <meta name="description" content="Uday's Made by Uday Jewellers, Maujpur Main Road. Handcrafted 22K gold, bridal sets, mangalsutras, kadas, and bespoke jewellery. Book your private showroom appointment." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Custom Luxury Cursor (Desktop) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Page Transition Curtain -->
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true">
+    <div class="curtain-brand">UDAY'S MADE</div>
+  </div>
+
+  <!-- Site Header (Fades on scroll on Home page) -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#home" class="brand-logo" data-page="home" aria-label="Uday's Made Home">
+        <span class="brand-mark">✦</span>
+        <span class="brand-text">
+          <span class="brand-title">Uday's Made</span>
+          <span class="brand-sub">UDAY JEWELLERS</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-page="home">Home</a>
+        <a href="#gallery" class="nav-link" data-page="gallery">Gallery</a>
+        <a href="#reviews" class="nav-link" data-page="reviews">Our Positive Reviews</a>
+        <a href="#owner" class="nav-link" data-page="owner">Owner</a>
+        <a href="#contact" class="nav-link" data-page="contact">Contact &amp; Map</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-gold-sm" id="headerBookBtn" type="button">Book Appointment</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+      <a href="#home" class="mobile-nav-link active" data-page="home">Home</a>
+      <a href="#gallery" class="mobile-nav-link" data-page="gallery">Gallery</a>
+      <a href="#reviews" class="mobile-nav-link" data-page="reviews">Our Positive Reviews</a>
+      <a href="#owner" class="mobile-nav-link" data-page="owner">Owner</a>
+      <a href="#contact" class="mobile-nav-link" data-page="contact">Contact &amp; Map</a>
+      <button class="btn-gold-full mobile-book-btn" type="button">Book Showroom Visit</button>
+    </nav>
+  </header>
+
+  <main id="appMain">
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section class="page active" id="page-home" data-page-section="home">
+      <!-- First Section: Full-Screen Hero Video -->
+      <div class="hero-video-section">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto">
+          <source src="assets/hero-video.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+          <p class="hero-kicker">BIS 916 HALLMARKED · MAUJPUR MAIN ROAD</p>
+          <h1 class="hero-title">Timeless Gold, <em>Handcrafted</em> for Your Story</h1>
+          <p class="hero-subtitle">
+            Welcome to <strong>Uday's Made</strong> by <strong>Uday Jewellers</strong> — where heirloom Indian artistry meets contemporary grace.
+          </p>
+          <div class="hero-cta-group">
+            <button class="btn-gold" type="button" data-goto="gallery">Explore UGC Gallery</button>
+            <button class="btn-outline-light" type="button" id="heroBookBtn">Book Private Appointment</button>
+          </div>
+        </div>
+
+        <a href="#home-signature" class="scroll-indicator" aria-label="Scroll down">
+          <span>Scroll to Discover</span>
+          <div class="scroll-line"></div>
+        </a>
+      </div>
+
+      <!-- Signature Highlights -->
+      <section class="home-section" id="home-signature">
+        <div class="container">
+          <div class="section-head reveal-on-scroll">
+            <span class="eyebrow">CURATED ATELIER</span>
+            <h2>Signature Creations</h2>
+            <p>Each piece is individually finished by master karigars at Uday Jewellers.</p>
+          </div>
+
+          <div class="signature-grid">
+            <article class="sig-card tilt-card reveal-on-scroll" data-goto="gallery">
+              <div class="tilt-image-wrap">
+                <img src="assets/ugc-8.jpg" alt="Pearl and Gold Rani Haar Bridal Suite" loading="lazy" />
+                <div class="tilt-sheen"></div>
+              </div>
+              <div class="sig-info">
+                <span class="tag">Bridal Couture</span>
+                <h3>Rani Haar &amp; Bridal Suites</h3>
+              </div>
+            </article>
+
+            <article class="sig-card tilt-card reveal-on-scroll" data-goto="gallery">
+              <div class="tilt-image-wrap">
+                <img src="assets/ugc-7.jpg" alt="Antique Ruby and Emerald Gold Kada Trio" loading="lazy" />
+                <div class="tilt-sheen"></div>
+              </div>
+              <div class="sig-info">
+                <span class="tag">Heritage Kadas</span>
+                <h3>Jadau &amp; Temple Bangles</h3>
+              </div>
+            </article>
+
+            <article class="sig-card tilt-card reveal-on-scroll" data-goto="gallery">
+              <div class="tilt-image-wrap">
+                <img src="assets/ugc-5.jpg" alt="Handcrafted Gold and Black Bead Mangalsutra" loading="lazy" />
+                <div class="tilt-sheen"></div>
+              </div>
+              <div class="sig-info">
+                <span class="tag">Sacred Bonds</span>
+                <h3>Bespoke Mangalsutras</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Appointment Booking Section for Uday Jewellers -->
+      <section class="appointment-section" id="appointmentSection">
+        <div class="container">
+          <div class="appointment-wrapper reveal-on-scroll">
+            <div class="appointment-intro">
+              <span class="eyebrow">PRIVATE CONSULTATION</span>
+              <h2>Book an Appointment at <em>Uday Jewellers</em></h2>
+              <p>
+                Reserve a dedicated one-on-one viewing at our Maujpur Main Road showroom. Choose your preferred date, time, and jewellery category — your booking details are sent directly to our showroom desk.
+              </p>
+
+              <div class="shop-meta-list">
+                <div class="shop-meta-item">
+                  <span class="meta-icon">📍</span>
+                  <div>
+                    <strong>Showroom Address</strong>
+                    <span>Uday Jewellers, Maujpur Main Road, Delhi</span>
+                  </div>
+                </div>
+                <div class="shop-meta-item">
+                  <span class="meta-icon">📞</span>
+                  <div>
+                    <strong>Direct Phone / WhatsApp</strong>
+                    <a href="tel:8860423347">+91 8860423347</a>
+                  </div>
+                </div>
+                <div class="shop-meta-item">
+                  <span class="meta-icon">✉️</span>
+                  <div>
+                    <strong>Concierge Email</strong>
+                    <a href="mailto:klicksyte.in@gmail.com">klicksyte.in@gmail.com</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <form class="appointment-form" id="appointmentForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="custName">Your Full Name *</label>
+                  <input type="text" id="custName" name="custName" placeholder="e.g., Priya Sharma" required />
+                </div>
+                <div class="form-group">
+                  <label for="custPhone">Your Mobile / Email *</label>
+                  <input type="text" id="custPhone" name="custPhone" placeholder="e.g., 9876543210" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="apptDate">Preferred Date *</label>
+                  <input type="date" id="apptDate" name="apptDate" required />
+                </div>
+                <div class="form-group">
+                  <label for="apptTime">Preferred Time *</label>
+                  <select id="apptTime" name="apptTime" required>
+                    <option value="">Select a time slot</option>
+                    <option value="11:00 AM">11:00 AM — Morning</option>
+                    <option value="12:30 PM">12:30 PM — Midday</option>
+                    <option value="02:00 PM">02:00 PM — Afternoon</option>
+                    <option value="04:00 PM">04:00 PM — Evening</option>
+                    <option value="05:30 PM">05:30 PM — Prime</option>
+                    <option value="07:00 PM">07:00 PM — Late Evening</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="jewelryType">Type of Jewellery *</label>
+                <select id="jewelryType" name="jewelryType" required>
+                  <option value="">Select jewellery category</option>
+                  <option value="Bridal Gold & Pearl Sets">Bridal Gold &amp; Pearl Sets (Rani Haar)</option>
+                  <option value="Gold Mangalsutra">Gold Mangalsutra</option>
+                  <option value="Gold Necklaces & Chains">Gold Necklaces &amp; Chains</option>
+                  <option value="Bangles & Antique Kadas">Bangles &amp; Antique Kadas</option>
+                  <option value="Gold Rings & Solitaires">Gold Rings &amp; Solitaires</option>
+                  <option value="Maang Tikka & Kamarbandh">Maang Tikka &amp; Kamarbandh</option>
+                  <option value="Custom / Bespoke Design">Custom / Bespoke Design</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="apptNotes">Special Requests (Optional)</label>
+                <textarea id="apptNotes" name="apptNotes" rows="2" placeholder="Any specific weight, budget, or design preference..."></textarea>
+              </div>
+
+              <button type="submit" class="btn-gold-full" id="submitApptBtn">
+                Confirm &amp; Send to Uday Jewellers
+              </button>
+              <p class="form-note">Details are dispatched to <strong>klicksyte.in@gmail.com</strong> &amp; <strong>8860423347</strong>.</p>
+            </form>
+
+            <!-- Booking Confirmation Panel (Hidden until submitted) -->
+            <div class="booking-confirmation hidden" id="bookingConfirmation">
+              <div class="confirm-badge">✓ Appointment Request Ready</div>
+              <h3>Thank You, <span id="confName"></span>!</h3>
+              <p>Your appointment at <strong>Uday Jewellers (Maujpur Main Road)</strong> has been prepared:</p>
+              <div class="confirm-summary" id="confSummary"></div>
+              <p class="dispatch-status" id="dispatchStatus">Dispatching to klicksyte.in@gmail.com...</p>
+              <div class="confirm-actions">
+                <a id="whatsappDispatchLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                  Send via WhatsApp (8860423347)
+                </a>
+                <a id="emailDispatchLink" href="#" class="btn-email">
+                  Send via Email (klicksyte.in@gmail.com)
+                </a>
+              </div>
+              <button type="button" class="btn-text" id="bookAnotherBtn">Book Another Appointment</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== PAGE 2: GALLERY ==================== -->
+    <section class="page" id="page-gallery" data-page-section="gallery">
+      <div class="page-hero-banner">
+        <div class="container">
+          <span class="eyebrow">UGC COLLECTION</span>
+          <h1>The Uday's Made Gallery</h1>
+          <p>Move your cursor across each piece to inspect the goldsmith's luster, or click to view in full detail.</p>
+
+          <div class="gallery-filters" role="tablist" aria-label="Filter jewellery">
+            <button class="filter-btn active" data-filter="all" type="button">All Creations (8)</button>
+            <button class="filter-btn" data-filter="Bridal" type="button">Bridal</button>
+            <button class="filter-btn" data-filter="Mangalsutra" type="button">Mangalsutra</button>
+            <button class="filter-btn" data-filter="Bangles" type="button">Bangles &amp; Kadas</button>
+            <button class="filter-btn" data-filter="Necklaces" type="button">Necklaces</button>
+            <button class="filter-btn" data-filter="Rings" type="button">Rings</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container gallery-container">
+        <div class="ugc-grid" id="ugcGrid">
+          <!-- UGC 1 -->
+          <article class="ugc-card tilt-card" data-category="Necklaces" data-title="Shell Motif Gold Chain" data-desc="Delicate 22K gold shell-link chain crafted for effortless everyday elegance.">
+            <div class="tilt-image-wrap">
+              <img src="assets/ugc-1.jpg" alt="Shell Motif Gold Chain Necklace" loading="lazy" />
+              <div class="tilt-sheen"></div>
+              <span class="ugc-badge">Necklaces</span>
+            </div>
+            <div class="ugc-meta">
+              <h3>Shell Motif Gold Chain</h3>
+              <p>22K Hallmarked · Everyday Grace</p>
+            </div>
+          </article>
+
+          <!-- UGC 2 -->
+          <article class="ugc-card tilt-card" data-category="Bridal" data-title="Royal Emerald & Ruby Kamarbandh" data-desc="Heirloom temple-carved gold waistbelt accented with Kemp rubies and gold ghungroos.">
+            <div class="tilt-image-wrap">
+              <img src="assets/ugc-2.jpg" alt="Royal Emerald and Ruby Kamarbandh" loading="lazy" />
+              <div class="tilt-sheen"></div>
+              <span class="ugc-badge">Bridal</span>
+            </div>
+            <div class="ugc-meta">
+              <h3>Royal Kemp Kamarbandh</h3>
+              <p>22K Antique Finish · Bridal Heritage</p>
+            </div>
+          </article>
+
+          <!-- UGC 3 -->
+          <article class="ugc-card tilt-card" data-category="Bridal" data-title="Heritage Filigree Maang Tikka" data-desc="Sunburst circular gold Maang Tikka with delicate pearl-drop fringe.">
+            <div class="tilt-image-wrap">
+              <img src="assets/ugc-3.jpg" alt="Heritage Filigree Maang Tikka" loading="lazy" />
+              <div class="tilt-sheen"></div>
+              <span class="ugc-badge">Bridal</span>
+            </div>
+            <div class="ugc-meta">
+              <h3>Sunburst Filigree Maang Tikka</h3>
+              <p>22K Gold · Hand-Engraved</p>
+            </div>
+          </article>
+
+          <!-- UGC 4 -->
+          <article class="ugc-card tilt-card" data-category="Rings" data-title="Sculptural Gold Ring Set" data-desc="Contemporary organic-wave and signet gold rings designed for modern layering.">
+            <div class="tilt-image-wrap">
+              <img src="assets/ugc-4.jpg" alt="Sculptural Gold Ring Set" loading="lazy" />
+              <div class="tilt-sheen"></div>
+              <span class="ugc-badge">Rings</span>
+            </div>
+            <div class="ugc-meta">
+              <h3>Sculptural Stackable Rings</h3>
+              <p>18K / 22K Modern Atelier</p>
+            </div>
+          </article>
+
+          <!-- UGC 5 -->
+          <article class="ugc-card tilt-card" data-category="Mangalsutra" data-title="Grand Temple Mangalsutra" data-desc="Traditional double-strand black-bead Mangalsutra with an ornate dome gold pendant.">
+            <div class="tilt-image-wrap">
+              <img src="assets/ugc-5.jpg" alt="Grand Temple Mangalsutra" loading="lazy" />
+              <div class="tilt-sheen"></div>
+              <span class="ugc-badge">Mangalsutra</span>
+            </div>
+            <div class="ugc-meta">
+              <h3>Grand Temple Mangalsutra</h3>
+              <p>22K Gold · Sacred Craft</p>
+            </div>
+          </article>
+
+          <!-- UGC 6 -->
+          <article class="ugc-card tilt-card" data-category="Mangalsutra" data-title="Classic Gold & Black-Bead Mangalsutra" data-desc="Graceful long-chain Mangalsutra with a ruby-centered floral gold vati.">
+            <div class="tilt-image-wrap">
+              <img src="assets/ugc-6.jpg" alt="Classic Gold and Black-Bead Mangalsutra" loading="lazy" />
+              <div class="tilt-sheen"></div>
+              <span class="ugc-badge">Mangalsutra</span>
+            </div>
+            <div class="ugc-meta">
+              <h3>Classic Floral Mangalsutra</h3>
+              <p>22K Gold · Timeless Daily Wear</p>
+            </div>
+          </article>
+
+          <!-- UGC 7 -->
+          <article class="ugc-card tilt-card" data-category="Bangles" data-title="Antique Ruby & Emerald Kada Trio" data-desc="Hand-chased gold kadas inlaid with cabochon rubies, emeralds, and polki accents.">
+            <div class="tilt-image-wrap">
+              <img src="assets/ugc-7.jpg" alt="Antique Ruby and Emerald Kada Trio" loading="lazy" />
+              <div class="tilt-sheen"></div>
+              <span class="ugc-badge">Bangles</span>
+            </div>
+            <div class="ugc-meta">
+              <h3>Antique Jadau Kada Trio</h3>
+              <p>22K Gold · Ruby &amp; Emerald</p>
+            </div>
+          </article>
+
+          <!-- UGC 8 -->
+          <article class="ugc-card tilt-card" data-category="Bridal" data-title="Pearl & Gold Rani Haar Suite" data-desc="Complete multi-strand pearl and filigree gold bridal necklace set with matching jhumkas and armband.">
+            <div class="tilt-image-wrap">
+              <img src="assets/ugc-8.jpg" alt="Pearl and Gold Rani Haar Suite" loading="lazy" />
+              <div class="tilt-sheen"></div>
+              <span class="ugc-badge">Bridal</span>
+            </div>
+            <div class="ugc-meta">
+              <h3>Pearl &amp; Gold Rani Haar Suite</h3>
+              <p>22K Bridal Couture · Full Set</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: OUR POSITIVE REVIEWS ==================== -->
+    <section class="page" id="page-reviews" data-page-section="reviews">
+      <div class="page-hero-banner">
+        <div class="container">
+          <span class="eyebrow">CLIENT TESTIMONIALS</span>
+          <h1>Our Positive Reviews</h1>
+          <p>Trusted by families across Maujpur and Delhi NCR for transparent pricing, BIS 916 purity, and heartfelt service.</p>
+          <div class="rating-pill">
+            <span class="stars">★★★★★</span>
+            <span><strong>4.9 / 5.0</strong> from 320+ Happy Families at Uday Jewellers</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container reviews-container">
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">
+              “We bought my sister’s entire bridal Rani Haar and kadas from Uday Jewellers on Maujpur Main Road. Uday ji personally explained every gram of gold and making charge with complete honesty. Truly unmatched craftsmanship!”
+            </p>
+            <div class="review-author">
+              <div class="author-avatar">A</div>
+              <div>
+                <strong>Ananya Verma</strong>
+                <span>Purchased: Pearl &amp; Gold Rani Haar Suite</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">
+              “The antique ruby &amp; emerald kadas I ordered were even more radiant in person than in the photos. Booking an appointment online saved us so much time and the showroom experience felt royal.”
+            </p>
+            <div class="review-author">
+              <div class="author-avatar">S</div>
+              <div>
+                <strong>Sneha Kapoor</strong>
+                <span>Purchased: Antique Jadau Kada Trio</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">
+              “For over 15 years our family has only trusted Uday's Made for weddings and auspicious occasions. Their custom Mangalsutra designs are delicate, sturdy, and always 916 hallmarked.”
+            </p>
+            <div class="review-author">
+              <div class="author-avatar">R</div>
+              <div>
+                <strong>Rajesh &amp; Meera Gupta</strong>
+                <span>Purchased: Grand Temple Mangalsutra</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">
+              “I wanted modern stackable gold rings for daily office wear. The team at Uday Jewellers showed me designs that feel like international boutique jewellery at fair local prices.”
+            </p>
+            <div class="review-author">
+              <div class="author-avatar">K</div>
+              <div>
+                <strong>Kritika Malhotra</strong>
+                <span>Purchased: Sculptural Stackable Rings</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">
+              “Warm hospitality, zero pressure, and crystal-clear billing. My mother’s Maang Tikka and Kamarbandh were custom-fitted within days. Highly recommend visiting their Maujpur showroom.”
+            </p>
+            <div class="review-author">
+              <div class="author-avatar">P</div>
+              <div>
+                <strong>Pooja Sharma</strong>
+                <span>Purchased: Heritage Maang Tikka</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">
+              “The shell-motif gold chain I picked up for my wife’s anniversary is her favourite piece now. Thank you Uday Jewellers for making every milestone memorable.”
+            </p>
+            <div class="review-author">
+              <div class="author-avatar">V</div>
+              <div>
+                <strong>Vikram Joshi</strong>
+                <span>Purchased: Shell Motif Gold Chain</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: OWNER ==================== -->
+    <section class="page" id="page-owner" data-page-section="owner">
+      <div class="page-hero-banner">
+        <div class="container">
+          <span class="eyebrow">THE VISIONARY BEHIND THE CRAFT</span>
+          <h1>Meet the Owner</h1>
+          <p>A legacy of purity, trust, and artistry at Uday Jewellers, Maujpur Main Road.</p>
+        </div>
+      </div>
+
+      <div class="container owner-container">
+        <div class="owner-layout">
+          <div class="owner-visual tilt-card">
+            <div class="tilt-image-wrap owner-portrait-frame">
+              <img src="assets/ugc-2.jpg" alt="Uday Jewellers Heritage Craftsmanship" loading="lazy" />
+              <div class="tilt-sheen"></div>
+              <div class="owner-monogram">
+                <span>U</span>
+                <small>Founder · Uday's Made</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="owner-story">
+            <span class="eyebrow">FOUNDER'S NOTE</span>
+            <h2>Uday Pandey — <em>Founder &amp; Master Curator</em></h2>
+            <p class="lead-quote">
+              “Jewellery is never just gold and gemstones — it is a family’s blessing, a bride’s quiet confidence, and a memory meant to outlive generations.”
+            </p>
+            <p>
+              Founded with a singular commitment to honest purity and intricate Indian karigari, <strong>Uday Jewellers</strong> on <strong>Maujpur Main Road</strong> has become a cherished destination for brides, families, and collectors who value authenticity.
+            </p>
+            <p>
+              Under the personal guidance of <strong>Uday Pandey</strong>, every piece carrying the <strong>Uday's Made</strong> signature undergoes strict BIS 916 hallmark verification, transparent weight-and-rate billing, and hand-inspection before it ever reaches your hands.
+            </p>
+
+            <div class="owner-pillars">
+              <div class="pillar">
+                <strong>100% BIS 916</strong>
+                <span>Certified Hallmarked Gold Purity</span>
+              </div>
+              <div class="pillar">
+                <strong>Bespoke Karigari</strong>
+                <span>Custom Bridal &amp; Heirloom Designs</span>
+              </div>
+              <div class="pillar">
+                <strong>Transparent Trust</strong>
+                <span>Clear Making &amp; Buyback Policy</span>
+              </div>
+            </div>
+
+            <div class="owner-cta">
+              <button class="btn-gold" type="button" id="ownerBookBtn">Book a Personal Consultation</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5 (FOURTH): CONTACT & MAP ==================== -->
+    <section class="page" id="page-contact" data-page-section="contact">
+      <div class="page-hero-banner">
+        <div class="container">
+          <span class="eyebrow">VISIT OUR SHOWROOM</span>
+          <h1>Contact &amp; Map</h1>
+          <p>Uday Jewellers — Maujpur Main Road, Delhi. We look forward to welcoming you.</p>
+        </div>
+      </div>
+
+      <div class="container contact-container">
+        <div class="contact-grid">
+          <div class="contact-details-card">
+            <h2>Get in Touch</h2>
+            <p class="contact-sub">Reach out directly or visit our Maujpur Main Road showroom for private viewings and custom orders.</p>
+
+            <div class="contact-info-list">
+              <div class="contact-row">
+                <span class="c-icon">🏪</span>
+                <div>
+                  <strong>Showroom Name &amp; Address</strong>
+                  <p>Uday Jewellers, Maujpur Main Road, Delhi - 110053</p>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <span class="c-icon">📞</span>
+                <div>
+                  <strong>Phone &amp; WhatsApp</strong>
+                  <p><a href="tel:8860423347">+91 8860423347</a></p>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <span class="c-icon">✉️</span>
+                <div>
+                  <strong>Email Address</strong>
+                  <p><a href="mailto:klicksyte.in@gmail.com">klicksyte.in@gmail.com</a></p>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <span class="c-icon">🕒</span>
+                <div>
+                  <strong>Showroom Hours</strong>
+                  <p>Tuesday – Sunday: 11:00 AM – 8:30 PM</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-quick-actions">
+              <a href="https://wa.me/918860423347?text=Hello%20Uday%20Jewellers%2C%20I%20would%20like%20to%20inquire%20about%20your%20jewellery%20collection." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">Chat on WhatsApp</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Uday+Jewellers+Maujpur+Main+Road+Delhi" target="_blank" rel="noopener noreferrer" class="btn-gold">Open in Google Maps</a>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-header">
+              <span>📍 Maujpur Main Road — Uday Jewellers</span>
+            </div>
+            <iframe
+              title="Uday Jewellers Maujpur Main Road Map"
+              src="https://maps.google.com/maps?q=Maujpur%20Main%20Road%20Uday%20Jewellers%20Delhi&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+        <button class="btn-gold-sm" id="lightboxBookBtn" type="button">Inquire / Book Viewing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">✦ Uday's Made · Uday Jewellers</div>
+        <p>Maujpur Main Road, Delhi · +91 8860423347 · klicksyte.in@gmail.com</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home" data-page="home">Home</a>
+        <a href="#gallery" data-page="gallery">Gallery</a>
+        <a href="#reviews" data-page="reviews">Reviews</a>
+        <a href="#owner" data-page="owner">Owner</a>
+        <a href="#contact" data-page="contact">Contact &amp; Map</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
