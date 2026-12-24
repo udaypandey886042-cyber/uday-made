@@ -2,6 +2,100 @@
   const SHOP_EMAIL = 'klicksyte.in@gmail.com';
   const SHOP_PHONE = '8860423347';
 
+  // ==================== 0. LIVE BULLION RATES (GOLDAPI.IO + 12H CACHE) ====================
+  const GOLD_API_KEY = 'goldapi-a4e311f8b4204124dbf07890fcd91452-io';
+  const BULLION_CACHE_KEY = 'uday_bullion_rates_v1';
+  const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
+
+  const FALLBACK_RATES = {
+    gold24k: 78450,
+    gold22k: 71910,
+    gold18k: 58840,
+    silver1kg: 94500
+  };
+
+  function formatINR(amount) {
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0
+    }).format(Math.round(amount));
+  }
+
+  function renderBullionRates(rates, isLive) {
+    const el24 = document.getElementById('rate24k');
+    const el22 = document.getElementById('rate22k');
+    const el18 = document.getElementById('rate18k');
+    const elSilver = document.getElementById('rateSilver');
+    const dot = document.getElementById('bullionLiveDot');
+
+    if (el24) el24.textContent = formatINR(rates.gold24k);
+    if (el22) el22.textContent = formatINR(rates.gold22k);
+    if (el18) el18.textContent = formatINR(rates.gold18k);
+    if (elSilver) elSilver.textContent = formatINR(rates.silver1kg);
+    if (dot) dot.classList.toggle('fallback', !isLive);
+  }
+
+  async function initBullionRates() {
+    try {
+      const raw = localStorage.getItem(BULLION_CACHE_KEY);
+      if (raw) {
+        const cached = JSON.parse(raw);
+        if (cached && cached.rates && Date.now() - cached.timestamp < TWELVE_HOURS_MS) {
+          renderBullionRates(cached.rates, cached.isLive === true);
+          return;
+        }
+      }
+    } catch {
+      // Ignore storage read errors
+    }
+
+    const headers = { 'x-access-token': GOLD_API_KEY };
+    try {
+      const [goldRes, silverRes] = await Promise.all([
+        fetch('https://www.goldapi.io/api/XAU/INR', { headers }),
+        fetch('https://www.goldapi.io/api/XAG/INR', { headers })
+      ]);
+
+      if (!goldRes.ok || !silverRes.ok) {
+        throw new Error('GoldAPI quota or HTTP error');
+      }
+
+      const [goldData, silverData] = await Promise.all([goldRes.json(), silverRes.json()]);
+
+      if (
+        typeof goldData.price_gram_24k !== 'number' ||
+        typeof goldData.price_gram_22k !== 'number' ||
+        typeof goldData.price_gram_18k !== 'number' ||
+        typeof silverData.price_gram_24k !== 'number'
+      ) {
+        throw new Error('Incomplete GoldAPI payload');
+      }
+
+      const liveRates = {
+        gold24k: Math.round(goldData.price_gram_24k * 10),
+        gold22k: Math.round(goldData.price_gram_22k * 10),
+        gold18k: Math.round(goldData.price_gram_18k * 10),
+        silver1kg: Math.round(silverData.price_gram_24k * 1000)
+      };
+
+      renderBullionRates(liveRates, true);
+
+      try {
+        localStorage.setItem(
+          BULLION_CACHE_KEY,
+          JSON.stringify({ timestamp: Date.now(), rates: liveRates, isLive: true })
+        );
+      } catch {
+        // Ignore storage write errors
+      }
+    } catch {
+      renderBullionRates(FALLBACK_RATES, false);
+    }
+  }
+
+  initBullionRates();
+
   const header = document.getElementById('siteHeader');
   const curtain = document.getElementById('pageCurtain');
   const pages = document.querySelectorAll('.page');
